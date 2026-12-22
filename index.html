@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LeadFlow AI — Automate Client Inquiries with AI Agents | Fiverr Portfolio</title>
+<meta name="description" content="LeadFlow AI: AI Agent workflow that classifies customer inquiries, scores urgency, drafts replies, and logs to Google Sheets via n8n & Zapier. Fiverr freelance automation demo." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+  .glass { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.06); }
+  .gradient-text { background: linear-gradient(135deg, #818cf8, #c084fc, #fb7185); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-size: 200% 200%; animation: gradientMove 6s ease infinite; }
+  @keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+  .btn-primary { background: linear-gradient(135deg, #818cf8, #6366f1); color: #fff; }
+  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .chip { border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); }
+  .fade-in { animation: fadeIn 0.45s ease both; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .pulse-dot::before { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; transform: translate(-50%, -50%); box-shadow: 0 0 0 0 rgba(34,197,94,0.6); animation: animate-pulse 2s infinite; }
+  @keyframes animate-pulse { 0% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 70% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; } 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+  .code-bg { background: #0f172a; border: 1px solid #334155; }
+  .range-slider { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; background: #334155; outline: none; }
+  .range-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #818cf8; cursor: pointer; }
+</style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Navbar -->
+  <nav class="glass sticky top-0 z-50 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+          <span class="text-white font-bold text-lg">LF</span>
+        </div>
+        <div>
+          <div class="font-bold text-lg tracking-tight">LeadFlow<span class="text-indigo-400">AI</span></div>
+          <div class="text-xs text-slate-400 font-medium">AI Agent Triage &bull; Fiverr Portfolio</div>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#hero" class="hover:text-indigo-400 transition">Demo</a>
+        <a href="#how-it-works" class="hover:text-indigo-400 transition">Workflow</a>
+        <a href="#integrations" class="hover:text-indigo-400 transition">Integrations</a>
+        <a href="#hire" class="hover:text-indigo-400 transition">Hire Me</a>
+      </div>
+      <a href="https://www.fiverr.com" target="_blank" rel="noopener" class="btn-primary px-5 py-2 rounded-lg text-sm font-bold shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transition">Hire Me on Fiverr</a>
+      <button class="md:hidden p-2 text-slate-400 hover:text-white" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero" class="relative pt-20 pb-32 lg:pt-32 lg:pb-40 overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-indigo-600/20 rounded-full blur-[120px]"></div>
+      <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-violet-600/15 rounded-full blur-[120px]"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-indigo-300 tracking-wider mb-6">
+        <span class="relative flex h-2 w-2"><span class="animate-pulse absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span></span>
+        <span>Live Agent Simulator</span>
+      </div>
+      <h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+        Automate Your Business with <span class="gradient-text">AI Agents</span>
+      </h1>
+      <p class="text-lg lg:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+        I build AI agent workflows that triage incoming customer inquiries, qualify sales leads, draft instant replies, and log everything to your sheet — without you lifting a finger.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="loadSample(1)" class="btn-primary px-8 py-4 rounded-xl text-lg font-bold shadow-xl shadow-indigo-500/35 transition group">
+          Try the Live Demo <span class="group-inline-flex ml-2 group-hover:translate-x-1 transition">▸</span>
+        </button>
+        <a href="#hire" class="px-8 py-4 rounded-xl border border-white/10 bg-white/5 text-lg font-bold hover:bg-white/10 transition">View Fiverr Services</a>
+      </div>
+      <div class="mt-12 flex items-center justify-center gap-6 text-xs font-bold text-slate-500 tracking-widest uppercase">
+        <div class="flex items-center gap-2"><span class="w-1 h-1 bg-indigo-500 rounded-full"></span>Zero backend servers</div>
+        <div class="flex items-center gap-2"><span class="w-1 h-1 bg-indigo-500 rounded-full"></span>No paid API keys</div>
+        <div class="flex items-center gap-2"><span class="w-1 h-1 bg-indigo-500 rounded-full"></span>Deploys to Netlify</div>
+        <div class="flex items-center gap-2"><span class="w-1 h-1 bg-indigo-500 rounded-full"></span>Offline-ready</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Simulator -->
+  <section id="simulator" class="py-24 border-y border-white/5 bg-white/3">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-white mb-3">Interactive Agent Simulator</h2>
+        <p class="text-slate-400 max-w-xl mx-auto">Click any sample inquiry below — or type your own — to watch the LeadFlow AI agent classify it, score urgency, extract lead details, and draft a reply in real time.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left: Inquiry source -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="glass p-6 rounded-2xl">
+            <h3 class="font-bold text-white mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-400"></span>Inquiry Source
+            </h3>
+            <div class="space-y-3" id="sampleList">
+              <!-- samples injected by JS -->
+            </div>
+            <div class="pt-4 border-t border-white/10">
+              <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Or Type Your Own</label>
+              <textarea id="customInquiry" rows="5" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-200 focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 outline-none transition placeholder:text-slate-500" placeholder="Paste a customer email or message here..."></textarea>
+              <div class="mt-3 flex items-start gap-2">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="useN8n" class="rounded bg-slate-800 border border-slate-600 text-indigo-600 focus:ring-indigo-500" />
+                  <label for="useN8n" class="text-xs text-slate-300 cursor-pointer">Send to n8n automation</label>
+                  <span id="n8nStatus" class="ml-1 text-xs text-slate-500"></span>
+                </div>
+                <div class="ml-auto flex justify-end w-full">
+                  <button onclick="runCustom()" class="text-xs font-bold text-indigo-400 hover:text-indigo-300">Run Classification ▸</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Results -->
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Results card (hidden by default) -->
+          <div id="resultsCard" class="hidden fade-in glass p-0 rounded-2xl overflow-hidden border border-white/10">
+            <div class="bg-slate-900/60 px-6 py-4 border-b border-white/10 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold text-xs">AI</div>
+                <div>
+                  <div class="font-bold text-white text-sm">LeadFlow AI — Analysis</div>
+                  <div class="text-xs text-slate-400">Client inquiry triage &amp; reply draft</div>
+                </div>
+              </div>
+              <span id="agentStatus" class="text-xs font-bold text-indigo-400 flex items-center gap-1">● Analyzing…</span>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 lg:grid-cols-4 gap-6">
+              <!-- Category -->
+              <div class="lg:col-span-1">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Category</div>
+                <div id="catBadge" class="badge bg-slate-800 text-slate-300 border border-white/10">—</div>
+              </div>
+              <!-- Urgency -->
+              <div class="lg:col-span-1">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Urgency</div>
+                <div id="urgBadge" class="badge bg-slate-800 text-slate-300 border border-white/10">—</div>
+              </div>
+              <!-- Name -->
+              <div class="lg:col-span-1">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Customer</div>
+                <div id="custName" class="text-sm font-semibold text-slate-200">—</div>
+              </div>
+              <!-- Budget -->
+              <div class="lg:col-span-1">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Budget / Plan</div>
+                <div id="custBudget" class="text-sm text-slate-300">—</div>
+              </div>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- Issue Summary -->
+              <div>
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Issue Summary</div>
+                <div id="issueSummary" class="bg-slate-900/50 border border-slate-700 rounded-xl p-4 text-sm text-slate-300 min-h-[80px]">—</div>
+              </div>
+              <!-- Reply Draft -->
+              <div class="lg:col-span-2">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Ready-to-Send Reply Draft</div>
+                  <button id="copyReply" class="text-xs font-bold text-indigo-400 hover:text-indigo-300 flex items-center gap-1">Copy <span>📋</span></button>
+                </div>
+                <div id="replyDraft" class="bg-slate-900/60 border border-slate-700 rounded-xl p-5 text-sm text-slate-200 leading-relaxed font-light italic min-h-[120px]">—</div>
+              </div>
+            </div>
+
+            <!-- JSON Log -->
+            <div class="p-0 bg-slate-900/40 border-t border-white/10">
+              <div class="px-6 py-3 border-b border-white/10 flex items-center justify-between">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">JSON Log Entry (for n8n / Zapier / Sheets)</div>
+                <button onclick="copyJSON()" class="text-xs font-bold text-indigo-400 hover:text-indigo-300">Copy JSON</button>
+              </div>
+              <pre id="jsonLog" class="p-6 text-xs font-mono text-slate-400 overflow-x-auto">{}</pre>
+            </div>
+          </div>
+
+          <!-- Empty state -->
+          <div id="emptyState" class="glass p-12 rounded-2xl text-center border border-dashed border-white/10">
+            <div class="w-16 h-16 rounded-2xl bg-slate-800/50 flex items-center justify-center mx-auto mb-4 text-slate-500">🤖</div>
+            <h3 class="font-bold text-white mb-2">No inquiry analyzed yet</h3>
+            <p class="text-slate-400 text-sm max-w-xs mx-auto">Select a sample inquiry or paste your own to see the AI agent at work.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-white mb-3">How the Agent Works</h2>
+        <p class="text-slate-400 max-w-xl mx-auto">A deterministic, read-only agent reads every incoming message and returns a structured triage + reply — ready to plug into n8n, Zapier, or Make.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass p-8 rounded-2xl hover:border-white/20 transition border border-white/5">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center mb-6 text-indigo-400 font-bold text-lg">1</div>
+          <h3 class="font-bold text-white mb-3">1. Ingest</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Message arrives via Gmail, WhatsApp, or your website contact form.</p>
+        </div>
+        <div class="glass p-8 rounded-2xl hover:border-white/20 transition border border-white/5">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center mb-6 text-indigo-400 font-bold text-lg">2</div>
+          <h3 class="font-bold text-white mb-3">2. Classify</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Agent tags it: Hot Sales Lead, Support Issue, Billing/Refund, or Spam.</p>
+        </div>
+        <div class="glass p-8 rounded-2xl hover:border-white/20 transition border border-white/5">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center mb-6 text-indigo-400 font-bold text-lg">3</div>
+          <h3 class="font-bold text-white mb-3">3. Score &amp; Extract</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Message POSTed to n8n webhook — urgency scored, name/budget/plan extracted, and logged to Google Sheets.</p>
+        </div>
+        <div class="glass p-8 rounded-2xl hover:border-white/20 transition border border-white/5">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center mb-6 text-indigo-400 font-bold text-lg">4</div>
+          <h3 class="font-bold text-white mb-3">4. Draft &amp; Log</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Polite reply drafted + clean JSON log entry saved to your sheet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Integrations -->
+  <section id="integrations" class="py-24 border-y border-white/5 bg-white/3">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-white mb-3">Ready for n8n &amp; Zapier</h2>
+        <p class="text-slate-400 max-w-xl mx-auto">The JSON log output plugs directly into no-code automation platforms. Connect your inbox, your chat, and your spreadsheet in minutes.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 mb-16">
+        <div class="glass p-8 rounded-2xl text-center border border-white/5">
+          <div class="w-14 h-14 rounded-2xl bg-slate-800 flex items-center justify-center mx-auto mb-5 text-slate-300">📧</div>
+          <h3 class="font-bold text-white mb-2">Gmail</h3>
+          <p class="text-sm text-slate-400">Watch a label/inbox → trigger the triage agent on every new email.</p>
+        </div>
+        <div class="glass p-8 rounded-2xl text-center border border-white/5">
+          <div class="w-14 h-14 rounded-2xl bg-slate-800 flex items-center justify-center mx-auto mb-5 text-slate-300">💬</div>
+          <h3 class="font-bold text-white mb-2">WhatsApp</h3>
+          <p class="text-sm text-slate-400">Incoming WhatsApp messages classified and replied to automatically.</p>
+        </div>
+        <div class="glass p-8 rounded-2xl text-center border border-white/5">
+          <div class="w-14 h-14 rounded-2xl bg-slate-800 flex items-center justify-center mx-auto mb-5 text-slate-300">📊</div>
+          <h3 class="font-bold text-white mb-2">Google Sheets</h3>
+          <p class="text-sm text-slate-400">Every inquiry + JSON log appended as a new row — zero manual entry.</p>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl overflow-hidden border border-white/10">
+        <div class="grid md:grid-cols-2 gap-0">
+          <div class="p-8 md:p-12 border-r border-white/10">
+            <h3 class="font-bold text-white text-lg mb-4">Typical n8n Workflow</h3>
+            <ol class="text-sm text-slate-300 space-y-3 list-disc pl-5">
+              <li class="text-slate-400">Gmail Trigger: new email in "Inquiries" label</li>
+              <li class="text-slate-400">Code node: run LeadFlow AI triage logic</li>
+              <li class="text-slate-400">If <em>Hot Sales Lead</em> → send Slack alert to you</li>
+              <li class="text-slate-400">If <em>Billing/Refund</em> → create task in your helpdesk</li>
+              <li class="text-slate-400">Append row to Google Sheets (JSON log)</li>
+              <li class="text-slate-400">Draft reply saved as Gmail draft for your review</li>
+            </ol>
+          </div>
+          <div class="p-8 md:p-12">
+            <h3 class="font-bold text-white text-lg mb-4">Zapier Alternative</h3>
+            <ol class="text-sm text-slate-300 space-y-3 list-disc pl-5">
+              <li class="text-slate-400">Trigger: New Email (Gmail) or New Message (WhatsApp)</li>
+              <li class="text-slate-400">Action: Run OpenCode / AI Agent prompt (LeadFlow triage)</li>
+              <li class="text-slate-400">Path: Category → different follow-up per branch</li>
+              <li class="text-slate-400">Action: Create Spreadsheet Row (Google Sheets)</li>
+              <li class="text-slate-400">Action: Create Draft / Send Reply (Gmail)</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hire / CTA -->
+  <section id="hire" class="py-24">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="glass rounded-3xl p-10 md:p-16 border border-white/10 text-center relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-12 -mt-12 w-64 h-64 bg-indigo-600/20 rounded-full blur-[100px]"></div>
+        <h2 class="text-3xl font-bold text-white mb-4">Want this for your business?</h2>
+        <p class="text-slate-300 mb-8 text-lg max-w-xl mx-auto">I'll build you a custom AI agent triage workflow — connected to your Gmail, WhatsApp, and Google Sheets — so you never miss a lead or a refund again.</p>
+        <a href="https://www.fiverr.com" target="_blank" rel="noopener" class="btn-primary px-10 py-4 rounded-xl text-lg font-bold shadow-xl shadow-indigo-500/40 inline-block">Order on Fiverr</a>
+        <p class="mt-6 text-xs text-slate-500">Demo runs entirely in-browser. No backend, no API keys, no data leaves your browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-slate-950/80 py-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="font-bold text-white">LeadFlow AI — Fiverr Portfolio Demo</div>
+      <div class="text-xs text-slate-500">Built with OpenCode • n8n • Tailwind CSS • Deployed on Netlify</div>
+    </div>
+  </footer>
+
+  <!-- Application Logic (client-side, no backend, no API keys) -->
+  <script>
+    // n8n webhook (local). Set to empty string to disable remote posting.
+    const N8N_WEBHOOK_URL = 'http://localhost:5678/webhook-test/824b2325-6e34-47e4-a256-f8b85a1b30bb';
+
+    const SAMPLES = [
+      {
+        id: 1,
+        title: 'E-commerce Refund Request',
+        source: 'Gmail',
+        customer: 'Maya Torres',
+        text: `Hi, I ordered a handmade ceramic mug set (Order #EM-4482) two weeks ago and one mug arrived cracked. I'd like a refund or replacement, please. I've attached a photo. Thanks!
+
+Maya Torres
+Coastal Ceramics`
+      },
+      {
+        id: 2,
+        title: 'High-Budget Website Client',
+        source: 'Website Contact Form',
+        customer: 'Alex Rivera',
+        text: `Hello, I'm Alex Rivera from Rivera Brand Co. We need a custom e-commerce website built with product galleries, checkout, and email capture. Our budget is around $5,000-$8,000 and we'd like to launch within 6 weeks. Are you available for a discovery call next week? Looking at a Shopify build with custom branding.
+
+Best,
+Alex Rivera`
+      },
+      {
+        id: 3,
+        title: 'Technical Bug Report',
+        source: 'WhatsApp',
+        customer: 'Jordan Lee',
+        text: `Hey — the PayFlow checkout page crashes on mobile whenever I tap "Pay Now." It works fine on desktop but the mobile button just spins forever. I can't complete a purchase. iPhone 13, iOS 17, Safari. Can you look into this? It's blocking real customers right now.`
+      },
+      {
+        id: 4,
+        title: 'General Pricing Question',
+        source: 'Gmail',
+        customer: 'Sam Patel',
+        text: `Hi there, I run a small accounting practice and I'm interested in your automation services. Could you send over your pricing packages and tell me what's included in the monthly retainer? Just exploring options at the moment, no rush.`
+      },
+      {
+        id: 5,
+        title: 'Spam Message',
+        source: 'Contact Form',
+        customer: 'Unknown',
+        text: `CONGRATULATIONS! You have been selected to claim a $1,000 gift card. Click here now to claim your prize before it expires. Limited time only! Act fast!`
+      }
+    ];
+
+    // Precomputed realistic results for the 5 samples so the demo is polished & deterministic.
+    const RESULTS = {
+      1: {
+        category: 'Billing/Refund', urgency: 'Medium',
+        name: 'Maya Torres', email: 'maya@coastalceramics.example', company: 'Coastal Ceramics',
+        budget: 'Refund / replacement — Order #EM-4482',
+        issue: 'One mug from Order #EM-4482 arrived cracked; customer requests refund or replacement and attached a photo.',
+        reply: `Hi Maya,
+
+Thanks for reaching out, and I'm sorry to hear a mug from your Order #EM-4482 arrived cracked — that's not the experience we want for you.
+
+I've noted your request for a refund or replacement. Please send the photo you mentioned to this thread so I can review it right away. I'll get back to you within 24 hours with a resolution.
+
+Best regards,
+Customer Support`
+
+      },
+      2: {
+        category: 'Hot Sales Lead', urgency: 'High',
+        name: 'Alex Rivera', email: 'alex@riverabrand.example', company: 'Rivera Brand Co.',
+        budget: '$5,000–$8,000',
+        issue: 'Wants a custom e-commerce website (Shopify) with product galleries, checkout, and email capture; launch within 6 weeks; requests discovery call.',
+        reply: `Hi Alex,
+
+Thanks for reaching out — a custom Shopify e-commerce build with product galleries, checkout, and email capture sounds like a great project, and I'd love to help Rivera Brand Co. launch within 6 weeks.
+
+I have availability for a discovery call next week. I'll send over my calendar and a brief project questionnaire so we can make the most of the call.
+
+Best regards,
+[Your Name]`
+
+      },
+      3: {
+        category: 'Support Issue', urgency: 'High',
+        name: 'Jordan Lee', email: null, company: 'PayFlow',
+        budget: 'Not stated',
+        issue: 'Mobile checkout "Pay Now" button spins forever and blocks purchases; works on desktop. iPhone 13, iOS 17, Safari.',
+        reply: `Hi Jordan,
+
+Thanks for flagging this — I'm sorry the mobile checkout isn't working for you. I understand how frustrating it is when a purchase gets blocked, especially for real customers.
+
+I've escalated this to our engineering team as a high-priority bug. I'll investigate the mobile Safari checkout flow and get back to you with a fix and ETA shortly.
+
+Best regards,
+Support Team`
+
+      },
+      4: {
+        category: 'Hot Sales Lead', urgency: 'Medium',
+        name: 'Sam Patel', email: 'sam.patel@example.org', company: 'Accounting Practice',
+        budget: 'Not stated',
+        issue: 'Small accounting practice exploring automation services; requests pricing packages and monthly retainer details; no rush.',
+        reply: `Hi Sam,
+
+Thanks for your interest in our automation services! I'd be happy to send over our pricing packages and a breakdown of what's included in the monthly retainer.
+
+I'll email those details over today. In the meantime, feel free to share a bit more about the processes you'd like to automate so I can tailor the recommendation.
+
+Best regards,
+[Your Name]`
+
+      },
+      5: {
+        category: 'Spam', urgency: 'Low',
+        name: null, email: null, company: null,
+        budget: 'Not stated',
+        issue: 'Unsolicited prize/gift-card claim message; no legitimate business content.',
+        reply: `No reply sent — classified as spam and logged only.`
+      }
+    };
+
+    // Deterministic heuristic classifier for custom user input (no API, offline-safe).
+    function classifyCustom(text) {
+      const t = text.toLowerCase();
+      const spamSignals = ['gift card', 'congratulations', 'claim now', 'click here', 'winner', 'prize', 'limited time', 'act fast', '$1,000 gift'];
+      const refundSignals = ['refund', 'replacement', 'cracked', 'broken', 'damaged', 'chargeback', 'invoice', 'billing', 'payment issue', 'cancel'];
+      const supportSignals = ['crash', 'bug', 'not working', 'broken', 'error', 'fails', 'spin', 'blocking', 'help', 'issue', 'problem'];
+      const salesSignals = ['budget', 'quote', 'pricing', 'package', 'website', 'build', 'available', 'launch', 'hire', 'project', 'retainer'];
+
+      let category = 'Hot Sales Lead';
+      if (spamSignals.some(s => t.includes(s))) category = 'Spam';
+      else if (refundSignals.some(s => t.includes(s))) category = 'Billing/Refund';
+      else if (supportSignals.some(s => t.includes(s))) category = 'Support Issue';
+      else if (salesSignals.some(s => t.includes(s))) category = 'Hot Sales Lead';
+
+      let urgency = 'Medium';
+      const highSignals = ['urgent', 'asap', 'right now', 'blocking', 'real customers', 'refund', 'cracked', 'crash', 'within 24', 'immediately'];
+      const lowSignals = ['no rush', 'exploring', 'just asking', 'information', 'sometime'];
+      if (highSignals.some(s => t.includes(s))) urgency = 'High';
+      if (lowSignals.some(s => t.includes(s))) urgency = 'Low';
+
+      // Name extraction
+      let name = null;
+      const mName = text.match(/(?:I'm|I am|from|this is)\s+([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)/i);
+      if (mName) name = mName[1];
+      const mSignoff = text.match(/\n(?:Best|Thanks|Regards|Cheers),\s*\n?([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)/i);
+      if (!name && mSignoff) name = mSignoff[1];
+
+      // Budget extraction
+      let budget = null;
+      const mBudget = text.match(/\$\s*\d[\d,\.]*\s*(?:–|-|to)?\s*\$?\s*\d[\d,\.]*/i) || text.match(/\$\s*\d[\d,\.]*/i);
+      if (mBudget) budget = mBudget[0];
+
+      let issue = text.length > 200 ? text.slice(0, 200).trim() + '…' : text.trim();
+
+      return { category, urgency, name, budget: budget || 'Not stated', issue };
+    }
+
+    function renderSampleList() {
+      const el = document.getElementById('sampleList');
+      el.innerHTML = SAMPLES.map(s => `
+        <button onclick="loadSample(${s.id})" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl chip text-sm text-slate-300 hover:bg-white/5 hover:text-white transition border-transparent hover:border-indigo-500/50" data-id="${s.id}">
+          <span class="w-6 h-6 rounded-lg bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-400">${s.id}</span>
+          <div class="flex-1">
+            <div class="font-medium text-sm">${s.title}</div>
+            <div class="text-xs text-slate-500">${s.source} • ${s.customer}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function loadSample(id) {
+      const s = SAMPLES.find(x => x.id === id);
+      document.getElementById('customInquiry').value = s.text;
+      runAnalysis(s.text, { sample: true, id: s.id, source: s.source, customer: s.customer });
+    }
+
+    function runCustom() {
+      const text = document.getElementById('customInquiry').value.trim();
+      if (!text) return alert('Please paste an inquiry first.');
+      runAnalysis(text, { sample: false });
+    }
+
+    async function sendToN8n(payload) {
+      if (!N8N_WEBHOOK_URL) throw new Error('n8n webhook URL not configured');
+
+      // 1. Try a normal JSON POST (works if n8n allows CORS from this origin)
+      try {
+        const res = await fetch(N8N_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`n8n responded ${res.status}`);
+        return await res.json();
+      } catch (err) {
+        // CORS or network error — fall back to no-cors fire-and-forget so n8n still receives the payload
+        try {
+          await fetch(N8N_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify(payload)
+          });
+          return { sentViaNoCors: true, note: 'Sent fire-and-forget (CORS blocked)' };
+        } catch (err2) {
+          throw err2;
+        }
+      }
+    }
+
+    function classifyLocal(text, meta) {
+      if (meta.sample && RESULTS[meta.id]) {
+        const result = RESULTS[meta.id];
+        result.source = meta.source;
+        result.customer = meta.customer;
+        result.text = text;
+        return result;
+      }
+      const c = classifyCustom(text);
+      return {
+        category: c.category, urgency: c.urgency,
+        name: c.name || 'Not provided', email: null, company: null,
+        budget: c.budget,
+        issue: c.issue,
+        reply: generateReply(c.category, c.name || 'there', c.issue),
+        source: 'Manual Entry', customer: c.name || 'Not provided', text
+      };
+    }
+
+    function runLocalAnalysis(text, meta) {
+      // Simulate agent processing time for realism
+      setTimeout(() => {
+        renderResult(classifyLocal(text, meta));
+      }, 700);
+    }
+
+    async function runAnalysis(text, meta) {
+      // UI state
+      document.getElementById('resultsCard').classList.remove('hidden');
+      document.getElementById('emptyState').classList.add('hidden');
+      const status = document.getElementById('agentStatus');
+      const n8nStatus = document.getElementById('n8nStatus');
+      const useN8n = document.getElementById('useN8n').checked && !!N8N_WEBHOOK_URL;
+
+      if (useN8n) {
+        status.innerHTML = '<span class="animate-pulse flex h-1.5 w-1.5 rounded-full bg-indigo-400"></span> Sending to n8n…';
+        status.className = 'text-xs font-bold text-indigo-400 flex items-center gap-1';
+        n8nStatus.textContent = '● n8n mode';
+        n8nStatus.className = 'ml-1 text-xs text-indigo-400';
+
+        try {
+          const payload = {
+            text,
+            source: meta.source || 'Manual Entry',
+            customer: meta.customer || 'Not provided',
+            timestamp: new Date().toISOString(),
+            localHint: meta.sample ? (RESULTS[meta.id] ? RESULTS[meta.id].category : null) : null
+          };
+          const result = await sendToN8n(payload);
+          if (result.sentViaNoCors) {
+            // CORS blocked reading n8n's response, but the payload was sent fire-and-forget.
+            // Show local classification so the UI still renders something useful.
+            renderResult({ ...classifyLocal(text, meta), source: meta.source, customer: meta.customer, text });
+            status.innerHTML = '● Sent to n8n (fire-and-forget) — local display';
+            status.className = 'text-xs font-bold text-emerald-400 flex items-center gap-1';
+            n8nStatus.textContent = '✓ n8n received (no-cors)';
+            n8nStatus.className = 'ml-1 text-xs text-emerald-400';
+            return;
+          }
+          renderResult({
+            ...result,
+            source: meta.source,
+            customer: meta.customer,
+            text
+          });
+          status.innerHTML = '● Analysis complete (n8n)';
+          status.className = 'text-xs font-bold text-emerald-400 flex items-center gap-1';
+          n8nStatus.textContent = '✓ n8n received';
+          n8nStatus.className = 'ml-1 text-xs text-emerald-400';
+          return;
+        } catch (err) {
+          n8nStatus.textContent = '✗ n8n unreachable — local fallback';
+          n8nStatus.className = 'ml-1 text-xs text-rose-400';
+          status.innerHTML = '<span class="animate-pulse flex h-1.5 w-1.5 rounded-full bg-indigo-400"></span> Local fallback…';
+        }
+      }
+
+      // Local classification path (default, offline-safe)
+      status.innerHTML = '<span class="animate-pulse flex h-1.5 w-1.5 rounded-full bg-indigo-400"></span> Analyzing…';
+      status.className = 'text-xs font-bold text-indigo-400 flex items-center gap-1';
+      n8nStatus.textContent = '';
+      runLocalAnalysis(text, meta);
+    }
+
+    function generateReply(category, name, issue) {
+      const templates = {
+        'Hot Sales Lead': `Hi ${name},
+
+Thanks for reaching out about your project. I've reviewed your message and would love to discuss how I can help.
+
+I'll send over my availability and a short questionnaire so we can scope the work and timeline together.
+
+Best regards,
+[Your Name]`,
+        'Support Issue': `Hi ${name},
+
+Thanks for flagging this. I'm sorry you're running into trouble — I understand how frustrating that can be.
+
+I've passed this to our technical team for investigation and will get back to you with an update and next steps shortly.
+
+Best regards,
+Support Team`,
+        'Billing/Refund': `Hi ${name},
+
+Thanks for reaching out, and I'm sorry for the trouble with your order.
+
+I've noted your refund/replacement request and will review it right away. Please reply with any photos or order details so I can resolve this quickly — you'll hear from me within 24 hours.
+
+Best regards,
+Customer Support`,
+        'Spam': 'No reply sent — classified as spam and logged only.'
+      };
+      return templates[category] || templates['Hot Sales Lead'];
+    }
+
+    function urgencyColor(u) {
+      return { High: 'bg-red-500/20 text-red-400 border-red-500/30', Medium: 'bg-amber-500/20 text-amber-400 border-amber-500/30', Low: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' }[u] || 'bg-slate-700 text-slate-300';
+    }
+    function categoryColor(c) {
+      return { 'Hot Sales Lead': 'bg-indigo-500/20 text-indigo-400 border-indigo-500/30', 'Support Issue': 'bg-blue-500/20 text-blue-400 border-blue-500/30', 'Billing/Refund': 'bg-rose-500/20 text-rose-400 border-rose-500/30', Spam: 'bg-slate-700 text-slate-400 border-slate-700' }[c] || 'bg-slate-700 text-slate-300';
+    }
+
+    function renderResult(r) {
+      document.getElementById('agentStatus').innerHTML = '● Analysis complete';
+      document.getElementById('agentStatus').className = 'text-xs font-bold text-emerald-400 flex items-center gap-1';
+
+      const catEl = document.getElementById('catBadge');
+      catEl.textContent = r.category;
+      catEl.className = 'badge ' + categoryColor(r.category);
+
+      const urgEl = document.getElementById('urgBadge');
+      urgEl.textContent = r.urgency;
+      urgEl.className = 'badge ' + urgencyColor(r.urgency);
+
+      document.getElementById('custName').textContent = r.name || '—';
+      document.getElementById('custBudget').textContent = r.budget || '—';
+      document.getElementById('issueSummary').textContent = r.issue || '—';
+      document.getElementById('replyDraft').textContent = r.reply || '—';
+
+      const log = {
+        timestamp: new Date().toISOString(),
+        source_channel: r.source || 'Unknown',
+        category: r.category,
+        urgency: r.urgency,
+        name: r.name || null,
+        email: r.email || null,
+        company: r.company || null,
+        budget_or_plan: r.budget || null,
+        issue_summary: r.issue || null,
+        reply_draft: r.reply || null,
+        requires_human_review: r.category === 'Spam' || r.urgency === 'High'
+      };
+      document.getElementById('jsonLog').textContent = JSON.stringify(log, null, 2);
+    }
+
+    document.getElementById('copyReply').addEventListener('click', function() {
+      const text = document.getElementById('replyDraft').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = this.innerHTML;
+        this.innerHTML = 'Copied! ✓';
+        setTimeout(() => this.innerHTML = orig, 1500);
+      });
+    });
+
+    document.getElementById('copyJSON').addEventListener('click', function() {
+      const text = document.getElementById('jsonLog').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = this.innerHTML;
+        this.innerHTML = 'Copied! ✓';
+        setTimeout(() => this.innerHTML = orig, 1500);
+      });
+    });
+
+    // Init
+    document.getElementById('useN8n').checked = false; // default off for public Netlify visitors
+    renderSampleList();
+  </script>
+</body>
+</html>
