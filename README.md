@@ -20,7 +20,7 @@ LeadFlow AI is a read-only AI agent (built with OpenCode) that triages every inc
 
 ## Live Demo
 
-Open [`index.html`](index.html) in your browser. It runs entirely client-side — no backend, no paid API keys, works offline, and deploys cleanly to Netlify.
+Open [`index.html`](index.html) in your browser. It runs entirely client-side — no backend, no paid API keys, works offline, and deploys cleanly to GitHub.
 
 - Click any of the 5 sample inquiries (e-commerce refund, high-budget website lead, technical bug report, pricing question, spam)
 - Or paste your own message to see the agent classify it in real time
@@ -42,7 +42,7 @@ See [`.opencode/agents/leadflow-triage.md`](.opencode/agents/leadflow-triage.md)
 | **AI Agents / Prompt Engineering** | Classification, urgency scoring, entity extraction, reply drafting |
 | **n8n / Zapier** | No-code automation glue (Gmail → agent → Sheets → reply) |
 | **Tailwind CSS** | Dark SaaS demo UI |
-| **Netlify** | Static hosting (zero backend) |
+| **Github** | Static hosting (zero backend) |
 
 ## Time Saved
 
@@ -70,7 +70,7 @@ Save reply draft in Gmail for your review / send automatically
 
 ## 30-Second Video Demo Script (for Fiverr gig)
 
-> "Hi, I'm [Your Name], and I build AI agents that automate client communication. This is LeadFlow AI.
+> "Hi, I'm Khandesh Chandan Raj, I build AI agents that automate client communication. This is LeadFlow AI.
 >
 > Imagine you're a small business owner. Every morning your inbox is full — refund requests, sales leads, support bugs, and spam. Sorting through it all takes hours.
 >
@@ -84,12 +84,12 @@ Save reply draft in Gmail for your review / send automatically
 
 ---
 
-## Deploy to Netlify
+## Deploy to GitHub Pages
 
 1. Push this folder to a GitHub repository.
-2. Connect the repo to Netlify.
+2. Open Settings > Pages and set Source to Deploy from a branch (`main`, `/ (root)`).
 3. Build command: none (static site). Publish directory: root (`/`).
-4. Your live demo URL is ready to share on your Fiverr gig.
+4. Your live demo URL (`https://chandanrajkhandesh.github.io/leadflow-ai-portfolio/`) is ready to share on your Fiverr gig.
 
 ---
 
